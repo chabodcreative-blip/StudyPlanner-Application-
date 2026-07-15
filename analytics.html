@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analytics - StudyPlanner</title><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"><style>body{font-family:Segoe UI,sans-serif;background:#f3f4f6;margin:0}.header{background:#3b82f6;color:white;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}.main{max-width:1200px;margin:1.5rem auto;padding:0 1rem}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:1rem}.card{background:white;padding:1.3rem;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}.stat{font-size:2rem;font-weight:800;margin-top:.4rem}.small{color:#6b7280;font-size:.85rem}.btn{padding:.5rem 1rem;border:none;border-radius:7px;background:#6b7280;color:white;text-decoration:none;display:inline-flex;gap:.4rem;align-items:center;font-weight:600}.chart-wrap{height:320px;position:relative}</style></head><body>
+<div class="header"><div><i class="fas fa-chart-bar"></i> <b>Analytics</b> <small style="opacity:.85;margin-left:8px">Study Hours, Streak & Completion</small></div><div style="display:flex;gap:8px;align-items:center"><span id="username" style="font-weight:600"></span><a href="dashboard.html" class="btn" style="background:#10b981"><i class="fas fa-home"></i> Dashboard</a><a href="timetable.html" class="btn"><i class="fas fa-table"></i> Timetable</a><button id="logoutBtn" class="btn">Logout</button></div></div>
+
+<div class="main">
+<div class="grid4">
+<div class="card" style="border-left:4px solid #10b981"><small class="small"><i class="fas fa-clock"></i> Total Hours</small><div id="totalHours" class="stat">0h</div><small class="small">All time</small></div>
+<div class="card" style="border-left:4px solid #3b82f6"><small class="small"><i class="fas fa-calendar-week"></i> This Week</small><div id="weekHours" class="stat">0h</div><small class="small">Last 7 days</small></div>
+<div class="card" style="border-left:4px solid #f59e0b"><small class="small"><i class="fas fa-fire"></i> Current Streak</small><div id="currentStreak" class="stat">0 days</div><small class="small">Study daily to keep streak</small></div>
+<div class="card" style="border-left:4px solid #ef4444"><small class="small"><i class="fas fa-trophy"></i> Longest Streak</small><div id="longestStreak" class="stat">0 days</div><small class="small">Best record</small></div>
+</div>
+
+<div class="grid2">
+<div class="card"><h3 style="margin-bottom:10px"><i class="fas fa-chart-bar" style="color:#3b82f6"></i> Weekly Study Hours</h3><div class="chart-wrap"><canvas id="weeklyChart"></canvas></div></div>
+<div class="card"><h3 style="margin-bottom:10px"><i class="fas fa-chart-pie" style="color:#10b981"></i> Hours by Course</h3><div class="chart-wrap"><canvas id="courseChart"></canvas></div></div>
+</div>
+
+<div class="card"><h3 style="margin-bottom:12px"><i class="fas fa-tasks" style="color:#8b5cf6"></i> Completion Progress - Mark items as done to update Progress Overview</h3>
+<div class="grid4" style="margin-bottom:0">
+<div style="background:#f9fafb;padding:12px;border-radius:8px;border:1px solid #e5e7eb"><b>Tasks</b><div id="analyticsTasks" class="small" style="margin-top:6px">0/0 tasks done</div><small class="small">Toggle ✓ in Tasks tab to complete</small></div>
+<div style="background:#f9fafb;padding:12px;border-radius:8px;border:1px solid #e5e7eb"><b>Assignments</b><div id="analyticsAssignments" class="small" style="margin-top:6px">0/0 assignments done</div><small class="small">Mark as completed in Assignments</small></div>
+<div style="background:#f9fafb;padding:12px;border-radius:8px;border:1px solid #e5e7eb"><b>Quizzes</b><div id="analyticsQuizzes" class="small" style="margin-top:6px">0/0 quizzes done</div><small class="small">Mark as completed in Quizzes</small></div>
+<div style="background:#f9fafb;padding:12px;border-radius:8px;border:1px solid #e5e7eb"><b>Exams</b><div id="analyticsExams" class="small" style="margin-top:6px">0/0 exams done</div><small class="small">Mark as completed in Exams</small></div>
+</div>
+<p style="margin-top:12px;color:#6b7280;font-size:.85rem"><i class="fas fa-info-circle"></i> Progress Overview on Dashboard calculates: Tasks Completed %, Assignments %, Study Goal % = total hours / goal. Mark items complete to see progress bars fill.</p>
+</div>
+</div>
+
+<script type="module" src="js/analytics.js"></script>
+</body></html>
